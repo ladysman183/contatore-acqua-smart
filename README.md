@@ -1,8 +1,8 @@
+![Anteprima del contatore](ContatoreSmart.png)
+
 # 💧 Contatore Acqua Smart per Home Assistant (ESP32-C3 + ESPHome)
 
 **Misura quanta acqua consumi in casa, litro per litro, e vedila in Home Assistant.** Si costruisce con un ESP32-C3 Super Mini da pochi euro e un flussimetro a impulsi, senza saldare circuiti complicati.
-
-![Anteprima del contatore](ContatoreSmart.png)
 
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/ladysman183)
 ![ESPHome](https://img.shields.io/badge/ESPHome-ESP32--C3-000?logo=esphome)

@@ -59,7 +59,10 @@ Con questi dati puoi fare grafici giornalieri, scoprire perdite (acqua che scorr
 
 ## 🔧 Costruzione
 
-![La costruzione in 6 passi](img/costruzione.svg)
+| | | |
+|:---:|:---:|:---:|
+| <img src="img/passo1.jpg" width="230"><br>1 · Materiale | <img src="img/passo2.jpg" width="230"><br>2 · Saldatura pin | <img src="img/passo3.jpg" width="230"><br>3 · Pin saldati |
+| <img src="img/passo4.jpg" width="230"><br>4 · Sensore YF-B5 | <img src="img/passo5.jpg" width="230"><br>5 · 5V · GND · GPIO2 | <img src="img/passo6.jpg" width="230"><br>6 · Funziona! |
 
 1. **Prepara il materiale:** l'ESP32-C3 Super Mini con i suoi pin e il flussimetro.
 2. **Salda i pin header** sulla scheda. Un po' di flussante sulle piazzole aiuta lo stagno a scorrere e rende le saldature pulite.

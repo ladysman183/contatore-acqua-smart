@@ -1,3 +1,53 @@
+# =====================================================================
+#  CONTATORE ACQUA SMART - ESP32-C3 Super Mini + flussimetro a impulsi
+#  Sensore usato: YF-B5 G3/4" 1-30 L/min (ottone), alimentato a 5V
+#  Filo giallo (segnale) -> GPIO2  |  Rosso -> 5V  |  Nero -> GND
+#
+#  ⚙️ TARATURA: ogni impianto è diverso. Modifica SOLO i due valori in
+#  "substitutions" qui sotto seguendo la guida "Taratura" nel README.
+#
+#  🔒 Wi-Fi: il nome e la password stanno nel file "secrets" di ESPHome
+#  (ESPHome Builder > in alto a destra SECRETS), mai scritti qui dentro.
+# =====================================================================
+
+substitutions:
+  nome: contatore-acqua
+  nome_visibile: Contatore Acqua
+
+  # ---------- TARATURA: MODIFICA QUI ----------
+  # Divisore della portata (impulsi al minuto -> L/min).
+  # Valore di fabbrica del sensore: circa 396. Valore tarato sul mio impianto: 800.
+  divisore_portata: "800.0"
+  # Correzione dei litri totali. Se dopo 10 litri reali ne segna 8, fai 2.7 x 10 / 8.
+  fattore_litri: "2.7"
+  # --------------------------------------------
+
+esphome:
+  name: ${nome}
+  friendly_name: ${nome_visibile}
+
+esp32:
+  variant: esp32c3
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+
+# La chiave API la crea ESPHome Builder la prima volta: lasciala com'è
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Rete di emergenza se il Wi-Fi di casa non funziona
+  ap:
+    ssid: "${nome_visibile} Fallback"
+    password: !secret ap_password
+
 captive_portal:
 
 time:
@@ -5,56 +55,49 @@ time:
     id: sntp_time
 
 sensor:
-  # ==========================================
-  # 1. SENSORE DI PORTATA ISTANTANEA (L/min)
-  # Misura gli impulsi del flussimetro collegato sul GPIO2
-  # ==========================================
+  # 1. PORTATA ISTANTANEA (L/min): quanta acqua scorre in questo momento
   - platform: pulse_counter
-    pin: 
+    pin:
       number: GPIO2
       mode:
         input: true
         pullup: true
+    name: "Contatore acqua"   # portata istantanea
+    id: portata_acqua
     state_class: measurement
-    name: "Contatore acqua"
-    id: Contatore_acqua
-    update_interval: 1s
-    filters:
-      - lambda: return (x / 800.0); # Fattore di calibrazione testato e calibrato sul campo
     unit_of_measurement: "L/min"
     icon: "mdi:water-pump"
-
-  # ==========================================
-  # 2. INTEGRATORE PER METRI CUBI (m³)
-  # Converte la portata in volume totale accumulato in m³
-  # ==========================================
-  - platform: integration
-    device_class: water
-    state_class: total_increasing
-    name: "Acqua in m³"
-    unit_of_measurement: 'm³'
-    accuracy_decimals: 4
-    sensor: Contatore_acqua
-    time_unit: min
-    icon: "mdi:water"
+    update_interval: 1s
     filters:
-      - lambda: return (x / 1000);
+      - lambda: return x / ${divisore_portata};   # <-- taratura (vedi sopra)
 
-  # ==========================================
-  # 3. INTEGRATORE PER LITRI TOTALI (L)
-  # Converte la portata in litri totali consumati
-  # ==========================================
+  # 2. LITRI TOTALI (L): quello da usare nella dashboard Energia > Acqua
   - platform: integration
-    device_class: water
-    state_class: total_increasing
     name: "Acqua in litri"
-    unit_of_measurement: 'L'
-    accuracy_decimals: 1
-    sensor: Contatore_acqua
+    sensor: portata_acqua
     time_unit: min
+    device_class: water
+    state_class: total_increasing
+    unit_of_measurement: "L"
+    accuracy_decimals: 1
     icon: "mdi:water"
+    restore: true
     filters:
-      - lambda: return (x * 2.7);
+      - lambda: return x * ${fattore_litri};      # <-- taratura (vedi sopra)
+
+  # 3. METRI CUBI (m³): gli stessi litri divisi per 1000, utili per la bolletta
+  - platform: integration
+    name: "Acqua in m³"
+    sensor: portata_acqua
+    time_unit: min
+    device_class: water
+    state_class: total_increasing
+    unit_of_measurement: "m³"
+    accuracy_decimals: 4
+    icon: "mdi:water"
+    restore: true
+    filters:
+      - lambda: return x * ${fattore_litri} / 1000.0;
 
 text_sensor:
   - platform: wifi_info

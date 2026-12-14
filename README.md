@@ -1,4 +1,4 @@
-![Anteprima del contatore](ContatoreSmart.png)
+<p align="center"><img src="contatore_acqua.gif" width="380" alt="Costruzione del contatore acqua smart"></p>
 
 # 💧 Contatore Acqua Smart per Home Assistant (ESP32-C3 + ESPHome)
 

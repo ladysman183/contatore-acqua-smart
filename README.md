@@ -190,6 +190,7 @@ Dopo un'ora o due compaiono i primi grafici.
 - ⏰ **[Ulanzi TC001 / AWTRIX NG + Home Assistant](https://github.com/ladysman183/ulanzi-awtrix-ng-home-assistant)**: fotovoltaico, YouTube, TikTok, meteo e altro sull'orologio LED
 - 🗑️ **[Card Raccolta Differenziata](https://github.com/ladysman183/ha-card-spazzatura)**: cosa buttare domani, con notifica serale
 - 🌡️ **[Card temperature di casa](https://github.com/ladysman183/ha-card-temperature)**: tutte le temperature di casa in un pulsante animato, 4 stili
+- 📬 **[Cassetta della posta smart](https://github.com/ladysman183/ha-card-posta)**: sai subito quando arriva la posta
 
 ---
 
